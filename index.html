@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>DJ البيت | ITC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0D9488;--pink:#BE185D;--pink-lt:#F472B6;--blue:#0077B6;--blue-lt:#7DD3FC;--dark:#18181B;--card:rgba(24,24,27,.92);--card-b:1px solid rgba(255,255,255,.06);--text:#F4F4F5;--muted:#A1A1AA;--soft:#3F3F46;--purple:#7C3AED;--green:#16A34A;--gold:#F59E0B}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;font-family:'Cairo',sans-serif;background:linear-gradient(170deg,#18181B 0%,#1a1028 35%,#0a1828 65%,#18181B 100%);color:var(--text);overflow-x:hidden}
+.app{max-width:540px;margin:0 auto;padding:24px 20px 100px;position:relative;z-index:1}
+.sc{display:none;animation:fadeIn .5s ease}.sc.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:var(--card-b);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:14px}
+.badge.pr{color:var(--purple)}.badge.t{color:var(--teal)}.badge.g{color:var(--gold)}
+h1{font-size:clamp(28px,7vw,36px);font-weight:900;line-height:1.25;margin-bottom:10px}
+h1 .t{color:var(--teal)}h1 .p{color:var(--pink-lt)}
+h2{font-size:24px;font-weight:800;line-height:1.3;margin-bottom:8px}
+h2 .t{color:var(--teal)}h2 .p{color:var(--pink-lt)}h2 .pr{color:var(--purple)}
+.sub{font-size:17px;color:var(--muted);line-height:1.85}
+.crd{background:var(--card);backdrop-filter:blur(12px);border:var(--card-b);border-radius:16px;padding:20px;margin-bottom:14px}
+.crd-t{font-size:14px;font-weight:700;margin-bottom:10px}
+.crd-t.pr{color:var(--purple)}.crd-t.t{color:var(--teal)}.crd-t.g{color:var(--gold)}.crd-t.p{color:var(--pink-lt)}
+.crd p{font-size:16px;line-height:1.85;color:var(--text)}
+.crd strong{color:var(--teal)}.crd em{color:var(--pink-lt);font-style:normal;font-weight:600}
+.btn{display:block;width:100%;padding:16px;border-radius:14px;border:none;font-size:19px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;text-align:center;margin-top:14px}
+.btn:active{transform:scale(.96)}
+.btn-pr{background:linear-gradient(135deg,var(--purple),#5B21B6);color:#fff;box-shadow:0 6px 24px rgba(124,58,237,.25)}
+.btn-t{background:linear-gradient(135deg,var(--teal),#0F766E);color:#fff;box-shadow:0 6px 24px rgba(13,148,136,.2)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--soft)}
+.center{text-align:center}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.w-vinyl{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#3F3F46 20%,#18181B 21%,#27272A 45%,#18181B 46%,#3F3F46 70%,#18181B 71%);margin:0 auto 20px;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.4);animation:spin 4s linear infinite}
+.w-vinyl::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--purple);box-shadow:0 0 20px rgba(124,58,237,.5)}
+.why-grid{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.why-item{display:flex;gap:12px;align-items:flex-start}
+.why-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.why-ico.pr{background:rgba(124,58,237,.1)}.why-ico.t{background:rgba(13,148,136,.1)}.why-ico.p{background:rgba(190,24,93,.08)}
+.why-txt{flex:1}.why-txt b{font-size:16px;color:var(--text);display:block;margin-bottom:2px}.why-txt span{font-size:14px;color:var(--muted);line-height:1.65}
+.mood-cards{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.mood-card{background:var(--card);border:var(--card-b);border-radius:16px;overflow:hidden;transition:all .3s}
+.mood-card.done{border-color:rgba(124,58,237,.25)}
+.mood-head{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer}
+.mood-emoji{font-size:28px}.mood-info{flex:1}
+.mood-label{font-size:17px;font-weight:700;color:var(--text)}
+.mood-hint{font-size:13px;color:var(--muted)}
+.mood-status{font-size:12px;padding:4px 10px;border-radius:8px;font-weight:600}
+.mood-status.empty{background:rgba(255,255,255,.05);color:var(--soft)}
+.mood-status.set{background:rgba(124,58,237,.12);color:var(--purple)}
+.mood-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.mood-card.open .mood-body{max-height:600px}
+.mood-inner{padding:0 18px 18px}
+.mood-sep{height:1px;background:rgba(255,255,255,.06);margin-bottom:14px}
+.field-lbl{font-size:13px;font-weight:700;margin-bottom:6px}
+.field-lbl.pr{color:var(--purple)}.field-lbl.t{color:var(--teal)}.field-lbl.p{color:var(--pink-lt)}.field-lbl.g{color:var(--gold)}
+.field-hint{font-size:12px;color:var(--soft);margin-bottom:8px;line-height:1.5}
+.inp{width:100%;padding:12px 16px;border:2px solid var(--soft);border-radius:12px;font-size:17px;font-family:'Cairo',sans-serif;color:var(--text);background:rgba(24,24,27,.5);text-align:right;direction:rtl;margin-bottom:10px}
+.inp:focus{outline:none;border-color:var(--purple)}.inp::placeholder{color:var(--soft)}
+.inp-sm{font-size:15px;padding:10px 14px}
+.save-mood{padding:10px 20px;border-radius:10px;border:none;background:var(--purple);color:#fff;font-size:15px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;display:block;margin:10px auto 0}
+.save-mood:active{transform:scale(.96)}
+.when-box{background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.12);border-radius:12px;padding:14px 16px;margin-top:10px}
+.when-title{font-size:13px;font-weight:700;color:var(--purple);margin-bottom:6px}
+.playlist{background:var(--card);border:var(--card-b);border-radius:20px;padding:24px 20px;margin:16px 0}
+.pl-title{text-align:center;font-size:20px;font-weight:800;color:var(--purple);margin-bottom:4px}
+.pl-sub{text-align:center;font-size:14px;color:var(--muted);margin-bottom:18px}
+.pl-tracks{display:flex;flex-direction:column;gap:10px}
+.track{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px 16px}
+.track-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px}
+.track:nth-child(6n+1) .track-num{background:var(--teal)}.track:nth-child(6n+2) .track-num{background:var(--pink)}
+.track:nth-child(6n+3) .track-num{background:var(--purple)}.track:nth-child(6n+4) .track-num{background:var(--gold)}
+.track:nth-child(6n+5) .track-num{background:var(--blue)}.track:nth-child(6n+6) .track-num{background:var(--green)}
+.track-body{flex:1}.track-mood{font-size:13px;color:var(--muted)}
+.track-song{font-size:17px;font-weight:700;color:var(--text)}
+.track-who{font-size:13px;color:var(--teal);margin-top:2px}
+.track-memory{font-size:13px;color:var(--pink-lt);font-style:italic;margin-top:2px}
+.track-when{font-size:12px;color:var(--purple);margin-top:3px;padding-top:3px;border-top:1px solid rgba(255,255,255,.06)}
+.track-emoji{font-size:22px;flex-shrink:0;margin-top:2px}
+.eq-bar{display:flex;gap:3px;align-items:flex-end;height:20px;margin:16px auto 0;width:fit-content}
+.eq{width:4px;border-radius:2px;animation:eq .8s ease-in-out infinite alternate}
+.eq:nth-child(1){background:var(--teal);height:8px;animation-delay:0s}.eq:nth-child(2){background:var(--pink-lt);height:16px;animation-delay:.1s}
+.eq:nth-child(3){background:var(--purple);height:12px;animation-delay:.2s}.eq:nth-child(4){background:var(--gold);height:20px;animation-delay:.3s}
+.eq:nth-child(5){background:var(--blue-lt);height:10px;animation-delay:.15s}.eq:nth-child(6){background:var(--teal);height:14px;animation-delay:.25s}
+.eq:nth-child(7){background:var(--pink-lt);height:18px;animation-delay:.05s}
+@keyframes eq{0%{height:4px}100%{height:20px}}
+.ritual{background:linear-gradient(145deg,rgba(124,58,237,.08),rgba(13,148,136,.06));border:1px solid rgba(124,58,237,.12);border-radius:16px;padding:20px;margin-bottom:14px}
+.ritual-t{font-size:16px;font-weight:800;color:var(--purple);margin-bottom:10px}
+.ritual-steps{display:flex;flex-direction:column;gap:8px}
+.ritual-step{display:flex;gap:10px;align-items:flex-start}
+.rs-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.rs-num.pr{background:var(--purple)}.rs-num.t{background:var(--teal)}.rs-num.p{background:var(--pink)}.rs-num.g{background:var(--gold)}
+.rs-text{font-size:15px;color:var(--text);line-height:1.75}
+.parent-tip{background:rgba(244,114,182,.06);border:1px solid rgba(244,114,182,.1);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.pt-title{font-size:14px;font-weight:700;color:var(--pink-lt);margin-bottom:8px}
+.pt-list{display:flex;flex-direction:column;gap:6px}
+.pt-item{font-size:15px;color:var(--text);line-height:1.7;padding-right:16px;position:relative}
+.pt-item::before{content:'•';position:absolute;right:0;color:var(--pink-lt)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.act{padding:12px 22px;border-radius:12px;font-size:16px;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;border:var(--card-b);background:var(--card);color:var(--text);backdrop-filter:blur(8px)}
+.act:active{transform:scale(.96)}
+.act.share{background:var(--purple);color:#fff;border-color:var(--purple)}
+.footer{text-align:center;margin-top:24px;font-size:14px;color:var(--soft);line-height:1.85}
+.footer a{color:var(--teal);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- S0: WELCOME -->
+<div class="sc on" id="s0">
+  <div class="center">
+    <div class="w-vinyl"></div>
+    <h1><span class="p">DJ</span> <span class="t">البيت</span></h1>
+    <p class="sub">لكل مشاعر — أغنية. لكل أغنية — ذكرى. لكل ذكرى — قوة. العائلة تختار معاً قائمة التشغيل التي تُستخرج في كل لحظة صعبة.</p>
+  </div>
+  <div class="crd" style="margin-top:18px">
+    <div class="crd-t pr">🎵 لماذا تنجح الموسيقى في الطوارئ؟</div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-ico pr">🧠</div><div class="why-txt"><b>الموسيقى تتجاوز الدماغ المفكّر</b><span>تصل مباشرة إلى المنظومة العاطفية — <strong>قبل أن يسبق الخوف في المعالجة.</strong></span></div></div>
+      <div class="why-item"><div class="why-ico t">💓</div><div class="why-txt"><b>الموسيقى تنظّم الجسم</b><span>الإيقاع البطيء يخفض النبض. الإيقاع السريع يكسر الأدرينالين. <em>أداة تنظيم فسيولوجي حقيقية.</em></span></div></div>
+      <div class="why-item"><div class="why-ico p">🤝</div><div class="why-txt"><b>أغنية مشتركة = تواصل فوري</b><span>حين تغني العائلة كلها معاً — <strong>يحدث تزامن عاطفي.</strong></span></div></div>
+    </div>
+  </div>
+  <div class="crd">
+    <div class="crd-t g">🎧 ماذا سنفعل هنا؟</div>
+    <p><strong>١.</strong> نختار أغنية لكل حالة مزاجية — من اختار، لماذا، وأي ذكرى مرتبطة<br>
+    <strong>٢.</strong> نحدد "متى نُشغّل" — اللحظة المحددة للتفعيل<br>
+    <strong>٣.</strong> نصنع طقساً موسيقياً عائلياً<br>
+    <strong>٤.</strong> نبني قائمة تشغيل للسحب الفوري في كل لحظة صعبة</p>
+  </div>
+  <button class="btn btn-pr" onclick="go(1)">🎧 هيا نبني قائمة التشغيل!</button>
+</div>
+
+<!-- S1: BUILD -->
+<div class="sc" id="s1">
+  <div class="badge pr">الخطوة ١: اختيار الأغاني</div>
+  <h2>🎵 <span class="pr">قائمة التشغيل</span> <span class="t">لدينا</span></h2>
+  <p class="sub" style="margin-bottom:14px">اضغطوا على كل حالة مزاجية، اختاروا أغنية، واملؤوا التفاصيل.</p>
+  <div class="mood-cards" id="moodCards"></div>
+  <button class="btn btn-pr" onclick="go(2)">◀ إلى الطقس وقائمة التشغيل</button>
+  <button class="btn btn-ghost" onclick="go(0)" style="margin-top:8px">◀ رجوع</button>
+</div>
+
+<!-- S2: RITUAL + PLAYLIST -->
+<div class="sc" id="s2">
+  <div class="badge g">الخطوة ٢: الطقس وقائمة التشغيل</div>
+  <h2>🎧 <span class="pr">قائمة التشغيل</span> <span class="p">جاهزة!</span></h2>
+  <div class="playlist">
+    <div class="pl-title">🎵 قائمة تشغيل البيت</div>
+    <div class="pl-sub">اختارتها العائلة كلها</div>
+    <div class="pl-tracks" id="plTracks"></div>
+    <div class="eq-bar"><div class="eq"></div><div class="eq"></div><div class="eq"></div><div class="eq"></div><div class="eq"></div><div class="eq"></div><div class="eq"></div></div>
+  </div>
+  <div class="ritual">
+    <div class="ritual-t">🎭 طقسنا الموسيقي</div>
+    <p style="font-size:15px;color:var(--muted);margin-bottom:12px;line-height:1.7">هكذا نستخدم قائمة التشغيل في الوقت الفعلي:</p>
+    <div class="ritual-steps">
+      <div class="ritual-step"><div class="rs-num pr">١</div><div class="rs-text"><strong>لحظة صعبة؟</strong> يقول أحدهم "DJ!" — ونفتح قائمة التشغيل.</div></div>
+      <div class="ritual-step"><div class="rs-num t">٢</div><div class="rs-text"><strong>نختار حسب المزاج:</strong> "ماذا نحتاج الآن — شجاعة؟ هدوءاً؟ ضحكاً؟"</div></div>
+      <div class="ritual-step"><div class="rs-num p">٣</div><div class="rs-text"><strong>نستمع معاً.</strong> إذا غنّينا — أفضل. الغناء معاً يُزامن الأنفاس.</div></div>
+      <div class="ritual-step"><div class="rs-num g">٤</div><div class="rs-text"><strong>حين يهدأ التوتر:</strong> "أغنية الخروج" — أغنية أمل نُشغّلها دائماً عند الهدوء. <em>دائماً نفس الأغنية.</em></div></div>
+    </div>
+  </div>
+  <div class="crd">
+    <div class="crd-t t">🔑 لماذا "أغنية الخروج"؟</div>
+    <p>حين تكون هناك أغنية ثابتة تُشغَّل <strong>في كل مرة يهدأ فيها التوتر</strong> — تصبح <em>إشارة أمان.</em> يتعلم الجسم: "حين نسمع هذه الأغنية — اللحظة الصعبة مرّت." هذا <strong>تكييف إيجابي</strong> — أداة نفسية قوية.</p>
+  </div>
+  <div class="parent-tip">
+    <div class="pt-title">👩‍👧‍👦 ملاحظات للوالدين</div>
+    <div class="pt-list">
+      <div class="pt-item"><strong>دعوا الأطفال يختارون الأغاني.</strong> حتى "أغنية سخيفة" — إذا نجحت، فهي تنجح.</div>
+      <div class="pt-item"><strong>الغناء معاً أفضل من الاستماع.</strong> يُزامن الأنفاس وينظّم ضربات القلب.</div>
+      <div class="pt-item"><strong>الذكرى المرتبطة بالأغنية هي المفتاح.</strong> أغنية تذكّر بإجازة = "نحن معاً وبخير".</div>
+      <div class="pt-item"><strong>استخدموا قائمة التشغيل في اللحظات العادية أيضاً</strong> — كي ترتبط الأغاني بلحظات جميلة.</div>
+    </div>
+  </div>
+  <div class="acts">
+    <button class="act share" onclick="sharePlaylist()">📲 حفظ ومشاركة</button>
+    <button class="act" onclick="go(1)">✏️ تعديل</button>
+    <button class="act" onclick="go(0)">🔄 من جديد</button>
+  </div>
+  <div class="footer"><a href="tel:*5486">*5486</a> — مركز الصمود الوطني<br>Israel Trauma Coalition</div>
+</div>
+
+</div>
+
+<script>
+var MOODS=[
+  {emoji:'💪',label:'أغنية الشجاعة',hint:'أغنية تجعلنا نشعر بالقوة',when:'حين نشعر أننا نحتاج قوة. الأغنية الأولى.',placeholder:'مثلاً: "Eye of the Tiger" / أغنية مفضّلة'},
+  {emoji:'😂',label:'أغنية الضحك',hint:'أغنية مضحكة أو مرتبطة بذكرى مضحكة',when:'حين يكون الجو ثقيلاً. تكسر الجليد.',placeholder:'مثلاً: أغنية الأب يغنيها دائماً بطريقة غريبة...'},
+  {emoji:'😌',label:'أغنية الهدوء',hint:'أغنية تجعلنا نتنفس ببطء',when:'حين يخاف أحدهم أو يبكي. تُخفض النبض.',placeholder:'مثلاً: "Somewhere Over the Rainbow"'},
+  {emoji:'🤗',label:'أغنيتنا',hint:'الأغنية التي هي "لنا" — للعائلة',when:'حين نريد الشعور بالوحدة. الأغنية الأهم.',placeholder:'مثلاً: أغنية من حفل الزفاف / تهويدة...'},
+  {emoji:'🕺',label:'أغنية الرقص',hint:'أغنية لا يمكن الجلوس بهدوء أمامها',when:'حين نحتاج لتفريغ الطاقة. الحركة = تحرير.',placeholder:'مثلاً: أغنية لا يمكن الجلوس بهدوء أمامها'},
+  {emoji:'🌅',label:'أغنية الأمل / أغنية الخروج',hint:'أغنية تُذكّر أن هناك غداً — نُشغّلها حين يهدأ التوتر',when:'دائماً حين يهدأ التوتر. إشارة أن اللحظة الصعبة مرّت.',placeholder:'مثلاً: "Here Comes the Sun"'}
+];
+
+function go(n){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
+  document.getElementById('s'+n).classList.add('on');
+  window.scrollTo(0,0);
+  if(n===2) buildPlaylist();
+}
+
+function buildMoodCards(){
+  var c=document.getElementById('moodCards');c.innerHTML='';
+  MOODS.forEach(function(m,i){
+    c.innerHTML+=
+      '<div class="mood-card" id="moodCard'+i+'" onclick="toggleMood('+i+',event)">'
+      +'<div class="mood-head"><div class="mood-emoji">'+m.emoji+'</div><div class="mood-info"><div class="mood-label">'+m.label+'</div><div class="mood-hint">'+m.hint+'</div></div><div class="mood-status empty" id="moodSt'+i+'">لم يُكمَل</div></div>'
+      +'<div class="mood-body" id="moodBody'+i+'"><div class="mood-inner"><div class="mood-sep"></div>'
+      +'<div class="field-lbl pr">🎶 اسم الأغنية:</div>'
+      +'<input class="inp" id="song'+i+'" placeholder="'+m.placeholder+'" onclick="event.stopPropagation()">'
+      +'<div class="field-lbl t">👤 من اختارها؟</div>'
+      +'<div class="field-hint">لكل أغنية — فرد من العائلة اقترحها</div>'
+      +'<input class="inp inp-sm" id="who'+i+'" placeholder="من اختار الأغنية؟" onclick="event.stopPropagation()">'
+      +'<div class="field-lbl p">💭 الذكرى المرتبطة بالأغنية:</div>'
+      +'<div class="field-hint">إجازة، مناسبة، لحظة مضحكة — ماذا تُذكّر هذه الأغنية؟</div>'
+      +'<input class="inp inp-sm" id="memory'+i+'" placeholder="الذكرى المرتبطة..." onclick="event.stopPropagation()">'
+      +'<div class="when-box"><div class="when-title">⏰ متى نُشغّل: '+m.when+'</div></div>'
+      +'<button class="save-mood" onclick="event.stopPropagation();saveMood('+i+')">✓ حفظ</button>'
+      +'</div></div></div>';
+  });
+}
+buildMoodCards();
+
+function toggleMood(i,e){
+  if(e.target.tagName==='INPUT'||e.target.classList.contains('save-mood')) return;
+  var card=document.getElementById('moodCard'+i);
+  var was=card.classList.contains('open');
+  document.querySelectorAll('.mood-card').forEach(function(c){c.classList.remove('open');});
+  if(!was){card.classList.add('open');setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'nearest'});},100);}
+}
+
+function saveMood(i){
+  var song=document.getElementById('song'+i).value.trim();
+  var st=document.getElementById('moodSt'+i);
+  var card=document.getElementById('moodCard'+i);
+  if(song){st.textContent='🎵 '+song;st.className='mood-status set';card.classList.add('done');}
+  else{st.textContent='لم يُكمَل';st.className='mood-status empty';card.classList.remove('done');}
+  card.classList.remove('open');
+}
+
+function buildPlaylist(){
+  var tracks=document.getElementById('plTracks');tracks.innerHTML='';var n=0;
+  MOODS.forEach(function(m,i){
+    var song=document.getElementById('song'+i).value.trim();
+    var who=document.getElementById('who'+i).value.trim();
+    var memory=document.getElementById('memory'+i).value.trim();
+    if(!song) return;n++;
+    tracks.innerHTML+=
+      '<div class="track"><div class="track-num">'+n+'</div><div class="track-body">'
+      +'<div class="track-mood">'+m.label+'</div>'
+      +'<div class="track-song">'+escH(song)+'</div>'
+      +(who?'<div class="track-who">🎤 اختارها '+escH(who)+'</div>':'')
+      +(memory?'<div class="track-memory">💭 "'+escH(memory)+'"</div>':'')
+      +'<div class="track-when">⏰ '+m.when+'</div>'
+      +'</div><div class="track-emoji">'+m.emoji+'</div></div>';
+  });
+  if(!n) tracks.innerHTML='<div style="text-align:center;color:var(--muted);padding:20px">ارجع للخطوة ١ واملأ أغنية واحدة على الأقل...</div>';
+}
+
+function sharePlaylist(){
+  var t='\uFEFF\uD83C\uDFB5 قائمة تشغيل بيتنا\nIsrael Trauma Coalition\n\n';var n=0;
+  MOODS.forEach(function(m,i){
+    var song=document.getElementById('song'+i).value.trim();
+    var who=document.getElementById('who'+i).value.trim();
+    var memory=document.getElementById('memory'+i).value.trim();
+    if(!song) return;n++;
+    t+=m.emoji+' '+m.label+':\n   \uD83C\uDFB6 '+song+'\n';
+    if(who) t+='   \uD83C\uDFA4 '+who+'\n';
+    if(memory) t+='   \uD83D\uDCAD "'+memory+'"\n';
+    t+='   \u23F0 '+m.when+'\n\n';
+  });
+  t+='\uD83D\uDCDE *5486 | israeltraumacoalition.org';
+  if(navigator.share){navigator.share({title:'\uD83C\uDFB5 DJ \u0627\u0644\u0628\u064A\u062A',text:t}).catch(function(){dl(t);});}
+  else dl(t);
+}
+
+function dl(t){
+  var b=new Blob([t],{type:'text/plain;charset=utf-8'});
+  var u=URL.createObjectURL(b);
+  var a=document.createElement('a');
+  a.href=u;a.download='DJ_\u0627\u0644\u0628\u064A\u062A.txt';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(u);
+}
+
+function escH(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+</script>
+</body>
+</html>
